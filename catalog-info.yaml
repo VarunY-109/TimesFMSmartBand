@@ -1,0 +1,20 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: timesfm-smart-band
+  description: Android companion app for the Xiaomi Mi Smart Band 4 with direct BLE sync and on-device TimesFM 2.5 forecasting.
+  annotations:
+    github.com/project-slug: VarunY-109/TimesFMSmartBand
+  links:
+    - title: GitHub Repository
+      url: https://github.com/VarunY-109/TimesFMSmartBand
+  tags:
+    - android
+    - kotlin
+    - bluetooth-le
+    - timesfm
+    - wearables
+spec:
+  type: other
+  lifecycle: experimental
+  owner: user:default/varuny-109
