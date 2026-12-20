@@ -1,0 +1,19 @@
+# Android / Gradle build output
+.gradle/
+build/
+app/build/
+.kotlin/
+*.apk
+*.aab
+*.ap_
+*.dex
+local.properties
+
+# Bundled TimesFM 2.5 LiteRT model (~197 MB) — exceeds GitHub's 100 MB file limit.
+# Run scripts/fetch_model.sh to download it into app/src/main/assets/ before building.
+app/src/main/assets/*.tflite
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
