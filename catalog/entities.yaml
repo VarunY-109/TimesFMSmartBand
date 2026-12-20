@@ -1,0 +1,83 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: timesfm-smart-band
+  description: Band Forecast — an on-device Android companion and forecasting system for the Xiaomi Mi Smart Band 4.
+  tags:
+    - android
+    - wearables
+    - on-device-ml
+spec:
+  type: product
+  owner: user:default/varuny-109
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: timesfm-2-5-model
+  description: TimesFM 2.5 200M LiteRT int8 model (~197 MB) bundled in the APK and run on-device via TensorFlow Lite.
+  links:
+    - title: TimesFM 2.5 LiteRT Model
+      url: https://huggingface.co/jaichang/timesfm-2p5-200m-litert
+  tags:
+    - ai-model
+    - timesfm
+    - tflite
+    - on-device
+spec:
+  type: ai-model
+  owner: user:default/varuny-109
+  system: timesfm-smart-band
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: mi-smart-band-4
+  description: Xiaomi Mi Smart Band 4 accessed directly over Bluetooth LE GATT using the band's 16-byte auth key.
+  tags:
+    - hardware
+    - bluetooth-le
+    - xiaomi
+spec:
+  type: hardware-device
+  owner: user:default/varuny-109
+  system: timesfm-smart-band
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: band-forecast-sqlite
+  description: On-device SQLite database (band.db) storing per-minute activity and heart-rate samples for analytics and forecasts.
+  tags:
+    - sqlite
+    - database
+    - on-device
+spec:
+  type: database
+  owner: user:default/varuny-109
+  system: timesfm-smart-band
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: miband4-ble-protocol
+  description: Bluetooth LE GATT protocol implemented by Band Forecast to authenticate, sync activity data, and configure the Mi Smart Band 4.
+  annotations:
+    github.com/project-slug: VarunY-109/TimesFMSmartBand
+  links:
+    - title: AsyncAPI Specification
+      url: https://github.com/VarunY-109/TimesFMSmartBand/blob/main/catalog/asyncapi.yaml
+    - title: Protocol Notes
+      url: https://github.com/VarunY-109/TimesFMSmartBand/blob/main/docs/protocol.md
+  tags:
+    - bluetooth-le
+    - gatt
+    - asyncapi
+    - protocol
+spec:
+  type: asyncapi
+  lifecycle: experimental
+  owner: user:default/varuny-109
+  system: timesfm-smart-band
+  definition:
+    $text: ./asyncapi.yaml

@@ -1,0 +1,91 @@
+asyncapi: 2.6.0
+info:
+  title: Mi Smart Band 4 BLE Protocol
+  version: 1.0.0
+  description: |
+    Bluetooth LE GATT protocol used by Band Forecast to talk directly to a Xiaomi
+    Mi Smart Band 4. Frames are exchanged over the Huami service characteristics;
+    all multi-byte integers are little-endian and payloads shown here are hex encoded.
+defaultContentType: application/octet-stream
+channels:
+  auth:
+    description: Authentication handshake on characteristic 00000009-0000-3512-2118-0009af100700.
+    subscribe:
+      operationId: receiveAuthFrame
+      summary: Frames received from the band during authentication
+      message:
+        $ref: '#/components/messages/AuthFrame'
+    publish:
+      operationId: sendAuthFrame
+      summary: Auth key, challenge request, and encrypted challenge sent to the band
+      message:
+        $ref: '#/components/messages/AuthFrame'
+  activitySync:
+    description: Activity data fetch on control characteristic 00000004 and data characteristic 00000005.
+    subscribe:
+      operationId: receiveActivityPackets
+      summary: Per-minute activity samples and sync status from the band
+      message:
+        $ref: '#/components/messages/ActivityFrame'
+    publish:
+      operationId: sendActivityCommands
+      summary: Fetch parameters, trigger, and acknowledgements sent to the band
+      message:
+        $ref: '#/components/messages/ActivityFrame'
+  settings:
+    description: Band settings, alerts, and screen message commands.
+    publish:
+      operationId: sendBandCommand
+      summary: Settings, notification, and chunked New Alert commands
+      message:
+        $ref: '#/components/messages/BandCommand'
+components:
+  messages:
+    AuthFrame:
+      name: AuthFrame
+      title: Authentication Frame
+      contentType: application/octet-stream
+      payload:
+        type: object
+        properties:
+          direction:
+            type: string
+            enum: [app-to-band, band-to-app]
+          bytes:
+            type: string
+            description: Hex-encoded frame, e.g. 01 00 + key[16] or 83 00 + AES-128-ECB(key, challenge)
+    ActivityFrame:
+      name: ActivityFrame
+      title: Activity Sync Frame
+      contentType: application/octet-stream
+      payload:
+        type: object
+        properties:
+          sequence:
+            type: integer
+            description: Packet sequence counter
+          samples:
+            type: array
+            description: Four-byte samples (kind, intensity, steps, heartRate) per minute
+            items:
+              type: object
+              properties:
+                kind:
+                  type: integer
+                  description: Activity kind code masked with 0x0F
+                intensity:
+                  type: integer
+                steps:
+                  type: integer
+                heartRate:
+                  type: integer
+    BandCommand:
+      name: BandCommand
+      title: Band Setting or Alert Command
+      contentType: application/octet-stream
+      payload:
+        type: object
+        properties:
+          packet:
+            type: string
+            description: Hex-encoded GATT write payload, chunked into 20-byte New Alert frames when needed

@@ -1,0 +1,11 @@
+site_name: TimesFMSmartBand
+site_description: Android companion app for the Xiaomi Mi Smart Band 4 with direct BLE sync and on-device TimesFM 2.5 forecasting.
+repo_url: https://github.com/VarunY-109/TimesFMSmartBand
+edit_uri: edit/main/docs
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - BLE Protocol: protocol.md
+  - Setup & Build: setup.md
+plugins:
+  - techdocs-core

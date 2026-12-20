@@ -5,16 +5,29 @@ metadata:
   description: Android companion app for the Xiaomi Mi Smart Band 4 with direct BLE sync and on-device TimesFM 2.5 forecasting.
   annotations:
     github.com/project-slug: VarunY-109/TimesFMSmartBand
+    backstage.io/techdocs-ref: dir:.
   links:
     - title: GitHub Repository
       url: https://github.com/VarunY-109/TimesFMSmartBand
+    - title: Documentation Source
+      url: https://github.com/VarunY-109/TimesFMSmartBand/tree/main/docs
   tags:
     - android
     - kotlin
+    - jetpack-compose
     - bluetooth-le
     - timesfm
+    - on-device-ml
     - wearables
+    - sqlite
 spec:
   type: other
   lifecycle: experimental
   owner: user:default/varuny-109
+  system: timesfm-smart-band
+  providesApis:
+    - miband4-ble-protocol
+  dependsOn:
+    - resource:default/timesfm-2-5-model
+    - resource:default/mi-smart-band-4
+    - resource:default/band-forecast-sqlite
