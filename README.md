@@ -122,21 +122,21 @@ fitted per user and blended 50/50 (full takeover at ≥ 21 nights).
 
 | Home (dark) | Home (light) |
 |---|---|
-| ![Home dark](screenshots_v6/01_home_dark.png) | ![Home light](screenshots_v6/03_home_light.png) |
+| ![Home dark](screenshots/22_v6_home_dark.png) | ![Home light](screenshots/24_v6_home_light.png) |
 
 | Activity — segmented | TimesFM steps result |
 |---|---|
-| ![Activity](screenshots_v6/05_activity_hourly_segmented.png) | ![TimesFM](screenshots_v3/01_timesfm_result.png) |
+| ![Activity](screenshots/26_v6_activity_hourly.png) | ![TimesFM](screenshots/13_v3_timesfm_steps_result.png) |
 
 | HR forecast + hybrid sleep | Sleep tab prediction |
 |---|---|
-| ![HR forecast](screenshots_v4/01_hr_forecast.png) | ![Sleep](screenshots_v4/03_sleep_tab_prediction.png) |
+| ![HR forecast](screenshots/15_v4_hr_forecast.png) | ![Sleep](screenshots/17_v4_sleep_tab_prediction.png) |
 
 | Settings (band settings) | Forecast warm-up gate |
 |---|---|
-| ![Band settings](screenshots_v7/01_band_settings_part1.png) | ![Warm-up](screenshots_v8/01_forecast_warmup_locked.png) |
+| ![Band settings](screenshots/28_v7_band_settings_part1.png) | ![Warm-up](screenshots/31_v8_forecast_warmup_locked.png) |
 
-More in [`screenshots/`](screenshots), [`screenshots_v2/`](screenshots_v2), … `screenshots_v8/`.
+All screenshots live in [`screenshots/`](screenshots) (ordered by app version: v1 → v8).
 *(Values in charts/forecasts above come from the labelled "Demo week" used for UI preview.)*
 
 ## Architecture
